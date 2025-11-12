@@ -6,42 +6,61 @@ body {
 }
 
 .container {
-    max-width: 600px;
-    margin: 40px auto;
+    max-width: 100%;
+    margin: 20px auto;
     background-color: white;
-    padding: 24px;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
 }
 
 h2 {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     text-align: center;
     color: #007baf;
+    font-size: 1.5rem;
 }
 
 .controls {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     gap: 12px;
     margin-bottom: 20px;
 }
 
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 input[type="date"] {
-    padding: 8px;
+    padding: 12px;
     font-size: 16px;
+    /* Giữ size để không zoom trên iOS */
     border: 1px solid #ccc;
     border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 button {
-    padding: 8px 16px;
+    padding: 12px 16px;
     background-color: #007baf;
     color: white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     font-size: 16px;
+    flex: 1;
+    min-width: 120px;
 }
 
 button:hover {
@@ -51,16 +70,33 @@ button:hover {
 .add-user {
     background-color: #4CAF50;
     color: white;
-    padding: 8px 16px;
-    margin-left: 10px;
+    padding: 12px 16px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.2s ease;
+    flex: 1;
+    min-width: 120px;
 }
 
 .add-user:hover {
     background-color: #45a049;
+}
+
+.manage-users {
+    background-color: #ff9800;
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex: 1;
+    min-width: 120px;
+}
+
+.manage-users:hover {
+    background-color: #e68900;
 }
 
 table {
@@ -68,6 +104,7 @@ table {
     border-collapse: collapse;
     border-radius: 8px;
     overflow: hidden;
+    font-size: 14px;
 }
 
 thead {
@@ -77,11 +114,94 @@ thead {
 
 th,
 td {
-    padding: 12px;
+    padding: 12px 8px;
     text-align: left;
     border-bottom: 1px solid #ddd;
+    word-break: break-word;
 }
 
 tbody tr:nth-child(even) {
     background-color: #f9f9f9;
+}
+
+/* Responsive cho tablet */
+@media (min-width: 768px) {
+    .container {
+        max-width: 90%;
+        padding: 20px;
+        margin: 30px auto;
+    }
+
+    .controls {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .input-group {
+        flex: 1;
+    }
+
+    .button-group {
+        flex-wrap: nowrap;
+    }
+
+    table {
+        font-size: 16px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+}
+
+/* Responsive cho desktop */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 600px;
+    }
+}
+
+/* Cải thiện cho các điện thoại rất nhỏ */
+@media (max-width: 360px) {
+    .container {
+        padding: 12px;
+        margin: 10px auto;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    button,
+    .add-user,
+    .manage-users {
+        min-width: 100px;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 8px 6px;
+        font-size: 13px;
+    }
+}
+
+/* Cải thiện cảm ứng trên mobile */
+button,
+.add-user,
+.manage-users {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* Ngăn zoom khi tap vào input trên iOS */
+@media (max-width: 768px) {
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
 }

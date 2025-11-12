@@ -1,75 +1,137 @@
 body {
     background-color: #111;
     color: white;
-    /* text-align: center; */
     font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
 }
 
 h1 {
     text-align: center;
-    margin-top: 30px;
+    margin: 20px 0;
+    font-size: 1.5rem;
+    padding: 0 15px;
 }
 
 .container {
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    margin-top: 30px;
+    flex-direction: column;
+    align-items: center;
     gap: 20px;
-    /* khoảng cách giữa ảnh và nút */
+    padding: 0 15px;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+.camera-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#camera {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border: 3px solid #00ffcc;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #00ffcc;
 }
 
 .capture-container {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-    margin-top: 12%;
-    margin-left: 116px;
 }
 
-img {
-    margin-top: 20px;
-    border: 5px solid #00ffcc;
-    border-radius: 10px;
-    box-shadow: 0 0 15px #00ffcc;
-}
-
-input,
-button {
-    margin-top: 20px;
-    padding: 10px 15px;
+#nameInput {
+    width: 100%;
+    padding: 12px 15px;
     font-size: 16px;
     border: none;
     border-radius: 5px;
-    margin-right: 10px;
+    background-color: #222;
+    color: white;
+    box-sizing: border-box;
+}
+
+#nameInput:focus {
+    outline: 2px solid #00ffcc;
+    outline-offset: -2px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
 }
 
 button {
+    padding: 14px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
     cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#captureBtn {
     background-color: #00ffcc;
     color: #111;
+}
+
+#captureBtn:hover:not(:disabled) {
+    background-color: #00ccaa;
+    transform: translateY(-2px);
+}
+
+#stopCaptureBtn {
+    background-color: #ff9800;
+    color: white;
+}
+
+#stopCaptureBtn:hover:not(:disabled) {
+    background-color: #f57c00;
+    transform: translateY(-2px);
 }
 
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-button:hover {
-    background-color: #00ccaa;
+    transform: none !important;
 }
 
 #backBtn {
     background-color: #f44336;
     color: white;
-    padding: 8px 16px;
-    margin: 10px;
+    padding: 12px 20px;
+    margin: 15px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
     transition: background-color 0.2s ease;
+    width: calc(100% - 30px);
+    max-width: 400px;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 #backBtn:hover {
@@ -79,4 +141,164 @@ button:hover {
 #status {
     margin-top: 15px;
     color: #0f0;
+    text-align: center;
+    padding: 0 15px;
+}
+
+/* Toast notification improvements for mobile */
+.toastify {
+    padding: 12px 20px;
+    font-size: 14px;
+    max-width: 90%;
+    margin: 10px;
+}
+
+/* Responsive design for tablets */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 2rem;
+        margin-top: 40px;
+    }
+
+    .container {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .capture-container {
+        margin-top: 80px;
+        max-width: 300px;
+    }
+
+    #camera {
+        max-width: 500px;
+    }
+
+    .button-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .button-group button {
+        width: auto;
+        flex: 1;
+        min-width: 140px;
+    }
+
+    #backBtn {
+        position: static;
+        transform: none;
+        width: auto;
+        margin: 20px;
+    }
+}
+
+/* Responsive design for desktop */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1200px;
+        margin: 50px auto;
+    }
+
+    #camera {
+        max-width: 600px;
+    }
+
+    .capture-container {
+        margin-top: 100px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.3rem;
+        margin: 15px 0;
+    }
+
+    .container {
+        margin-top: 15px;
+        gap: 15px;
+    }
+
+    button {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    #nameInput {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Landscape mode for phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    .container {
+        flex-direction: row;
+        margin-top: 10px;
+    }
+
+    .capture-container {
+        margin-top: 20px;
+    }
+
+    h1 {
+        margin: 10px 0;
+        font-size: 1.3rem;
+    }
+
+    #backBtn {
+        position: relative;
+        bottom: auto;
+        margin: 10px;
+    }
+}
+
+/* Improve touch targets */
+button,
+#backBtn {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 44px;
+}
+
+/* Prevent zoom on iOS */
+@media (max-width: 768px) {
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Loading state for buttons */
+button.loading {
+    position: relative;
+    color: transparent;
+}
+
+button.loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
